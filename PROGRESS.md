@@ -9,7 +9,8 @@ Version 0.1.2 is published: https://orenbenib.github.io/tab-switch-app/
 - 28 Dec 2026: Created the page and project files (first commit).
 
 ## Next
-1. Fix what the first testers report.
+1. Publish 0.1.3 once the owner approves: release first, then this page with `appcast.xml`.
+2. Fix what the first testers report.
 
 ## Open questions
 None.
