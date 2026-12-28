@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tab-Switch for Mac</title>
+<meta name="description" content="Switch between individual windows on your Mac with Cmd-Tab, across every Space.">
+<link rel="icon" href="icon.png">
+<style>
+:root{color-scheme:dark;--bg:#150d38;--deep:#0d0826;--panel:#2a1b70;--ink:#fff;--soft:#cfc8f2;--cyan:#38e4e4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,6vw,80px) max(5vw,20px)}
+.in{max-width:1120px;margin:auto}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,58px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px;letter-spacing:0}
+p{margin:12px 0 0;max-width:62ch}a{color:var(--cyan)}
+.soft{color:var(--soft)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero img{width:92px;height:92px;margin:0 0 14px -8px;display:block}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;margin-top:24px;border-radius:14px;background:var(--cyan);color:#08222a;font-weight:700;text-decoration:none}
+.small{font-size:15px}
+.desk{background:#4a37c9;border-radius:22px;padding:clamp(14px,2.4vw,26px)}
+.over{background:#120b30;border-radius:18px;padding:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{font:inherit;color:inherit;text-align:left;background:none;border:3px solid transparent;border-radius:14px;padding:6px;cursor:pointer}
+.tile[aria-pressed=true]{border-color:var(--cyan);background:#2b2166}
+.shot{display:block;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:var(--c);padding:8px}
+.shot i{display:block;height:7px;border-radius:4px;background:#0003;margin-top:7px}
+.shot i:first-child{width:28px;margin-top:0;background:#fff9}
+.tile b{display:block;font-size:14px;line-height:1.3;margin-top:7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile span{font-size:13px;color:var(--soft)}
+.keys{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.keys button{font:600 16px/1 inherit;font-family:inherit;min-height:46px;padding:0 18px;border:0;border-radius:10px;background:#fff;color:#1b1147;cursor:pointer}
+.keys p{margin:0;font-size:15px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,48px);margin-top:32px}
+kbd{font:600 15px/1 inherit;font-family:inherit;background:#fff;color:#1b1147;border-radius:7px;padding:5px 9px;white-space:nowrap}
+dl{margin:28px 0 0}dl div{display:grid;grid-template-columns:210px minmax(0,1fr);gap:20px;padding:14px 0;border-top:1px solid #ffffff2b}dt,dd{margin:0}
+.light{background:#f3f1ff;color:#1b1147}.light a{color:#4a22c4}.light .soft{color:#463c78}
+ol{margin:26px 0 0;padding:0 0 0 1.4em}li{padding:0 0 16px 8px;max-width:66ch}li::marker{font-weight:700}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,64px)}
+.alon{background:var(--cyan);color:#062028}.alon a{color:#062028;font-weight:700}
+footer{background:var(--deep);font-size:15px}footer p{max-width:none}
+@media(max-width:860px){.hero,.two,.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.over{grid-template-columns:repeat(2,minmax(0,1fr))}dl div{grid-template-columns:minmax(0,1fr);gap:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in hero">
+  <div>
+    <img src="icon.png" alt="Tab-Switch icon">
+    <h1>Cmd-Tab to the exact window you want</h1>
+    <p class="soft">Apple’s Cmd-Tab switches between apps. Tab-Switch shows every window separately, from all your Spaces, with the most recently used first.</p>
+    <a class="btn" href="https://github.com/Orenbenib/tab-switch-app/releases/latest/download/Tab-Switch-mac.zip">Download for Mac</a>
+    <p class="soft small">Version 0.1.0, about 2 MB. Needs macOS 14 or newer and an Apple chip (M1 or later).</p>
+  </div>
+  <div class="desk">
+    <div class="over" id="tiles" role="group" aria-label="Example windows"></div>
+    <div class="keys"><button id="next" type="button">Press Tab</button><button id="go" type="button">Let go of Command</button><p id="say" aria-live="polite"></p></div>
+    <p class="small">Try it: this is an illustration with example windows, not a screenshot.</p>
+  </div>
+</div></header>
+
+<section class="band" style="background:var(--panel)"><div class="in">
+  <h2>What it does better</h2>
+  <div class="three">
+    <div><h3>Every window counts</h3><p class="soft">Three Safari windows are three choices, not one. Hidden, minimized and full-screen windows are there too.</p></div>
+    <div><h3>See before you switch</h3><p class="soft">Turn on previews to see what is in each window. Click one to go there, or close it right from the list.</p></div>
+    <div><h3>Out of your way</h3><p class="soft">A quick Cmd-Tab goes straight to your last window. The list appears only when you keep holding Command.</p></div>
+  </div>
+  <dl>
+    <div><dt><kbd>Cmd</kbd> <kbd>Tab</kbd></dt><dd>Move through the windows of all your apps</dd></div>
+    <div><dt><kbd>Cmd</kbd> <kbd>`</kbd></dt><dd>Move through the windows of the app you are in</dd></div>
+    <div><dt><kbd>Shift</kbd> or arrow keys</dt><dd>Go backwards, or move around the list</dd></div>
+    <div><dt><kbd>Esc</kbd></dt><dd>Cancel and stay where you are</dd></div>
+  </dl>
+</div></section>
+
+<section class="band light" id="install"><div class="in two">
+  <div>
+    <h2>Install it</h2>
+    <ol>
+      <li>Open the downloaded ZIP and drag <b>Tab-Switch</b> to your Applications folder.</li>
+      <li>Open it. It has no window of its own: look for its symbol in the menu bar.</li>
+      <li>In its menu, choose <b>Allow control of this Mac...</b> and turn on Tab-Switch. The settings page is called <b>System &amp; App Protection Override</b>, or <b>Accessibility</b> before macOS 27.3.</li>
+      <li>Hold Command and press Tab.</li>
+    </ol>
+    <p class="soft">For window previews, choose <b>Enable window previews...</b>, allow screen recording, and restart Tab-Switch.</p>
+    <p class="soft">On a work Mac, ask your IT team first.</p>
+  </div>
+  <div>
+    <h2>Know what you allow</h2>
+    <p>To switch windows for you, Tab-Switch needs a powerful permission: macOS lets it control your Mac. Allow it only if you trust where you got it.</p>
+    <p><b>It stays on your Mac.</b> Tab-Switch has no code that uses the internet. It does not save or send what you type, and window previews are never saved to disk.</p>
+    <p><b>Signed and scanned.</b> The app is signed by Oren Ben Ibghei, and Apple’s automatic check found no known harmful software. That is not a full review by Apple.</p>
+    <p><b>Good to know.</b> Some features rely on parts of macOS that Apple does not document, so a macOS update can break them.</p>
+    <p><b>To remove it,</b> turn off Launch at Login, quit Tab-Switch, move it to the Trash, and turn off its permissions in System Settings.</p>
+  </div>
+</div></section>
+
+<section class="band alon" id="credit"><div class="in">
+  <h2>Built on the work of Alon Bar-Lev</h2>
+  <p>Tab-Switch is based on <a href="https://github.com/alonbl/tiny-switcher">tiny-switcher</a>, the open-source window switcher that Alon created. Thank you, Alon.</p>
+  <p>His code is used under the BSD 3-Clause License, which is included in the app. Tab-Switch is a separate project, and Alon has not endorsed it.</p>
+</div></section>
+
+<footer class="band"><div class="in">
+  <p>Tab-Switch by Oren Ben Ibghei. Based on tiny-switcher, copyright © 2026 Alon Bar-Lev. All rights reserved.</p>
+  <p class="soft">This page has no cookies, tracking or outside content. Mac and macOS are trademarks of Apple Inc.</p>
+</div></footer>
+
+<script>
+{
+  const wins = [
+    ['Trip budget', 'Numbers', '#7fd6a4'], ['Flights to Rome', 'Safari', '#8cc4ff'], ['Rome hotels', 'Safari', '#b9dcff'],
+    ['Packing list', 'Notes', '#ffe08a'], ['Mum', 'Messages', '#a6f0c0'], ['Holiday photos', 'Photos', '#ffb3c7']]
+  const box = document.getElementById('tiles'), say = document.getElementById('say')
+  let order = [...wins], at = 1
+  const draw = () => {
+    box.replaceChildren(...order.map(([title, app, colour], i) => {
+      const b = document.createElement('button')
+      b.type = 'button'; b.className = 'tile'; b.setAttribute('aria-pressed', i === at)
+      b.innerHTML = '<span class="shot"><i></i><i></i><i style="width:80%"></i><i style="width:60%"></i></span><b></b><span></span>'
+      b.querySelector('.shot').style.setProperty('--c', colour)
+      b.querySelector('b').textContent = title; b.lastElementChild.textContent = app
+      b.onclick = () => { at = i; go() }
+      return b
+    }))
+  }
+  const go = () => {
+    const [w] = order.splice(at, 1); order.unshift(w); at = 1; draw()
+    say.textContent = `You are now in “${w[0]}”.`
+  }
+  document.getElementById('next').onclick = () => { at = (at + 1) % order.length; say.textContent = ''; draw() }
+  document.getElementById('go').onclick = go
+  draw()
+}
+</script>
+</body>
+</html>
