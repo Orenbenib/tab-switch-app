@@ -1,0 +1,21 @@
+<?xml version="1.0" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Tab-Switch</title>
+        <sparkle:bundleIdentifier>io.github.orenbenib.tab-switch</sparkle:bundleIdentifier>
+        <item>
+            <title>0.1.3</title>
+            <pubDate>Mon, 28 Dec 2026 11:32:28 +0200</pubDate>
+            <link>https://orenbenib.github.io/tab-switch-app/</link>
+            <sparkle:version>5</sparkle:version>
+            <sparkle:shortVersionString>0.1.3</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://github.com/Orenbenib/tab-switch-app/releases/download/v0.1.3/Tab-Switch-mac.zip" length="3088100" type="application/octet-stream" sparkle:edSignature="woKIhhf9Y4PPJvyzwn0EHog7ulc1qxu0pthVllwqFWmHq0SaHvX39Q1/iSgyBeRkLHtZ7xSosQWkgTBJkg9WAw=="></enclosure>
+        </item>
+    </channel>
+</rss><!-- sparkle-signatures:
+edSignature: y+d2JGg2dWf/bjsl8mcBhwDD0RiJ/BipREqwTTQ2wq0i+UpCXjqHktAgrhZVF8iMkMwVURqRNzBLUghvvWucDg==
+length: 1290
+-->
