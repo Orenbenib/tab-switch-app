@@ -1,0 +1,28 @@
+name: Report a problem
+description: Something in Tab-Switch does not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**Everyone can see this report.** Leave out private details, and check screenshots before adding them: window previews show what is on your screen."
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: What did you do, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Tab-Switch version
+      description: "In the Tab-Switch menu, open More and click the version row to copy it. In older versions, the row is at the top of the menu."
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      description: "Apple menu > About This Mac"
+    validations:
+      required: true

@@ -4,6 +4,7 @@
 Version 0.1.3 is published: https://orenbenib.github.io/tab-switch-app/
 
 ## Done
+- 28 Dec 2026: Added a "Report a problem" link and form with the owner's OK; the app and download did not change. Way back: `6bf29ea`.
 - 28 Dec 2026: Published release 0.1.3 and its signed version file `appcast.xml` with the owner's OK: updates, uninstall and a shorter menu. Way back: page commit `d21e38a`, release v0.1.2.
 - 28 Dec 2026: Published release 0.1.2, which asks for permission in a welcome window, with the owner's OK. Way back: page commit `e1e977f`, release v0.1.1.
 - 28 Dec 2026: Published the page and release 0.1.1 with the owner's OK.
