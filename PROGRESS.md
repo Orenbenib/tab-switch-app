@@ -1,13 +1,14 @@
 # Progress
 
 ## Status
-Prepared locally. Not published.
+Version 0.1.1 is published: https://orenbenib.github.io/tab-switch-app/
 
 ## Done
+- 28 Dec 2026: Published the page and release 0.1.1 with the owner's OK.
 - 28 Dec 2026: Created the page and project files (first commit).
 
 ## Next
-1. Publish with a release that includes library licenses.
+1. Fix what the first testers report.
 
 ## Open questions
 None.
@@ -16,4 +17,4 @@ None.
 - 28 Dec 2026: Host the page and downloads on GitHub.
 
 ## Known issues
-- The download link works only after the first release is published.
+None.
