@@ -5,17 +5,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
         <title>Tab-Switch</title>
         <sparkle:bundleIdentifier>io.github.orenbenib.tab-switch</sparkle:bundleIdentifier>
         <item>
-            <title>0.1.4</title>
-            <pubDate>Wed, 30 Dec 2026 09:03:07 +0200</pubDate>
+            <title>0.1.5</title>
+            <pubDate>Thu, 31 Dec 2026 10:56:50 +0200</pubDate>
             <link>https://orenbenib.github.io/tab-switch-app/</link>
-            <sparkle:version>7</sparkle:version>
-            <sparkle:shortVersionString>0.1.4</sparkle:shortVersionString>
+            <sparkle:version>8</sparkle:version>
+            <sparkle:shortVersionString>0.1.5</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/Orenbenib/tab-switch-app/releases/download/v0.1.4/Tab-Switch-update.zip" length="3109425" type="application/octet-stream" sparkle:edSignature="ZyOSxXyBMyomkgzerzZEt6Jr5ZGMmGDXvIXbBZHI47DCcGsUIuSfSo2V2hUE6fdR8rmgz2DzVAOVSz+YbvpJCQ=="></enclosure>
+            <enclosure url="https://github.com/Orenbenib/tab-switch-app/releases/download/v0.1.5/Tab-Switch-update.zip" length="3113211" type="application/octet-stream" sparkle:edSignature="lDL6oZBm7L+L8GLM+R3iWOPDJLXHrWv42HOCj8wQq5Vc+oLcfh/S5kTGXIPAKWBy29wF4/40PZJ1OnhW7Sg9CA=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: VmiR2hRMIZHrZ8IktrbjMoe1pTGj6zMA7M6q+c5ioczUzSWEbcEpDtfQLmLwMIk5hWSW7s3bPf+nSrXrsE3fBQ==
+edSignature: 8lm+I72zFe1svTNXPqfewFe5LjMpxRzcOY2xRH+ntCsWDHPWPSnepMSa84b2NE9whi56Uvxkj2ShsiYQn4DrCQ==
 length: 1293
 -->
