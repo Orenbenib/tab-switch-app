@@ -1,9 +1,10 @@
 # Progress
 
 ## Status
-Version 0.1.5 is published: https://orenbenib.github.io/tab-switch-app/
+Version 0.1.6 is published: https://orenbenib.github.io/tab-switch-app/
 
 ## Done
+- 1 Jan 2027: Published release 0.1.6 and its signed version file with the owner's OK: Cmd-W closes a window in the switcher, covered windows come forward, apps without windows go last. Way back: page commit `77ca4e8`, release v0.1.5.
 - 31 Dec 2026: Published release 0.1.5 and its signed version file with the owner's OK: better window order after a start, fast double switching, fewer false errors and cleanup after a crash. Way back: page commit `e74e8d4`, release v0.1.4.
 - 30 Dec 2026: Published release 0.1.4 and its signed version file with the owner's OK: steadier switching and window pictures, and a newer updater. Way back: page commit `eddfa45`, release v0.1.3.
 - 28 Dec 2026: Added a "Report a problem" link and form with the owner's OK; the app and download did not change. Way back: `6bf29ea`.
